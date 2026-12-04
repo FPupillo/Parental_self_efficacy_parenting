@@ -1,0 +1,282 @@
+---
+title: "Analyses_change_ancova"
+format: html
+editor: visual
+warnings: false
+message: false
+---
+
+## Parental self efficacy and parenting
+
+```{r}
+#| message: false
+#| warning: false
+#| include: false
+rm(list = ls())
+library(tidyr)
+library(ggplot2)
+library(haven)
+library(viridis)
+library(psych)
+library(dplyr)
+library(lavaan)
+library(semPlot)
+library(sjPlot)
+library(ggpubr)
+library(car)
+library(lm.beta)
+library(interactions)
+library(DiagrammeR)
+library(showtext)
+library("parameters")
+library(boot)
+
+showtext_auto()
+```
+
+
+
+### load data
+
+```{r}
+load("analysis_file.Rdat")
+```
+
+### Check how many participants
+
+```{r}
+sum(!is.na(data_var$SEB_2))
+sum(!is.na(data_var$SEB_1))
+sum(!is.na(data_var$PP_ob1)) #
+sum(!is.na(data_var$PP_ob2)) #
+
+sum(!is.na(data_var$ZHRres_o)) #
+
+```
+
+# Mediation model ANCOVA with SEM
+
+## Only on positive
+
+```{r}
+#| eval: false
+#| include: true
+# rename HR
+data_var$HR_c<-data_var$ZHRres_o
+
+# center self efficacy
+data_var$SEB_2_c<-scale(data_var$SEB_2, center = T, scale = F)
+
+
+# center condition
+data_var$Conditie_c<-ifelse(data_var$Conditie==0, -0.5, 0.5)
+
+data_var$XW <- data_var$Conditie_c * data_var$HR_c
+#data_var$MW <- data_var$SEB_2 * data_var$ZHRres_o
+
+model_pos_mod <- '
+
+# mediator
+SEB_2_c ~ a1*Conditie_c +
+        a2*HR_c +
+        a3*XW +
+        SEB_1+
+        PP_ob1
+
+# outcomes
+PP_ob2 ~ bPP*SEB_2_c +
+         dPP*HR_c +
+         cPP*Conditie_c +
+         PP_ob1 +
+         SEB_1
+
+
+# indirect effects at mean HR (HR_c = 0)
+ind_PP := a1*bPP
+
+ind_PP_low  := (a1 - a3)*(bPP)
+ind_PP_mean := a1*bPP
+ind_PP_high := (a1 + a3)*(bPP)
+
+
+
+# moderation indices
+index_a_PP := a3*bPP
+
+
+
+# total effects at HR = 0
+tot_PP := cPP + ind_PP
+
+
+'
+
+fit_mod_med_pos <- sem(model_pos_mod, data = data_var,
+                     # estimator="MLR", 
+                                           estimator="ML", 
+                     
+
+                      missing="fiml", fixed.x=F,
+                                           se = "bootstrap", bootstrap = 5000)
+```
+
+### Results
+
+```{r}
+summary(fit_mod_med_pos,
+         standardized=TRUE, fit.measures=TRUE, 
+          ci = TRUE)
+
+modindices(fit_mod_med_pos, sort = TRUE, minimum.value = 10)
+```
+
+## On negative
+
+```{r}
+#| eval: false
+#| include: true
+#| 
+model_neg_mod <- '
+
+# mediator
+SEB_2_c ~ a1*Conditie_c +
+        a2*HR_c +
+        a3*XW +
+        SEB_1+
+        PP_ob1
+
+# outcomes
+NP_ob2 ~ bNP*SEB_2_c +
+         dNP*HR_c +
+         cNP*Conditie_c +
+         NP_ob1 +
+         SEB_1
+
+
+# indirect effects at mean HR (HR_c = 0)
+ind_NP := a1*bNP
+
+ind_NP_low  := (a1 - a3)*(bNP)
+ind_NP_mean := a1*bNP
+ind_NP_high := (a1 + a3)*(bNP)
+
+
+
+# moderation indices
+index_a_NP := a3*bNP
+
+
+
+# total effects at HR = 0
+tot_NP := cNP + ind_NP
+
+
+'
+
+fit_mod_med_neg <- sem(model_neg_mod, data = data_var,
+                      #estimator="MLR", 
+                                         estimator="ML", 
+
+                      missing="fiml", fixed.x=F, 
+                                                                 se = "bootstrap", bootstrap = 5000)
+```
+
+### Results
+
+```{r}
+summary(fit_mod_med_neg,
+         standardized=TRUE, fit.measures=TRUE, 
+          ci = TRUE)
+
+modindices(fit_mod_med_neg, sort = TRUE, minimum.value = 10)
+```
+
+# save the data
+
+```{r}
+#save(list=ls(), file = "analysis_file.Rdat")
+```
+
+# plot effects
+
+```{r}
+### first positive
+pe_pos<-parameterEstimates(
+  fit_mod_med_pos,
+  boot.ci.type = "perc",
+  ci = TRUE
+)
+
+effects_pos <- pe_pos[
+  pe_pos$label %in% c("ind_PP_low", "ind_PP_mean", "ind_PP_high"),
+  c("label", "est", "ci.lower", "ci.upper")
+]
+
+
+plotdat_pos <- effects_pos %>%
+  mutate(
+    HRr = factor(
+      c("Low (-1 SD)", "Mean", "High (+1 SD)"),
+      levels = c("Low (-1 SD)", "Mean", "High (+1 SD)")
+    )
+  )
+
+plot_pos<-ggplot(plotdat_pos,
+       aes(x = HRr, y = est)) +
+  geom_point(size = 3) +
+  geom_errorbar(
+    aes(ymin = ci.lower,
+        ymax = ci.upper),
+    width = .1
+  ) +
+    ylim(c(-0.5, 0.5))+
+
+  labs(
+    x = "Heart rate reactivity",
+    y = "Indirect effect"
+  #  title = "Conditional indirect effect of Condition on PP via SE"
+  ) +
+  theme_classic()
+
+### now negative
+pe_neg<-parameterEstimates(
+  fit_mod_med_neg,
+  boot.ci.type = "perc",
+  ci = TRUE
+)
+
+effects_neg <- pe_neg[
+  pe_neg$label %in% c("ind_NP_low", "ind_NP_mean", "ind_NP_high"),
+  c("label", "est", "ci.lower", "ci.upper")
+]
+
+
+plotdat_neg <- effects_neg %>%
+  mutate(
+    HRr = factor(
+      c("Low (-1 SD)", "Mean", "High (+1 SD)"),
+      levels = c("Low (-1 SD)", "Mean", "High (+1 SD)")
+    )
+  )
+
+plot_neg<-ggplot(plotdat_neg,
+       aes(x = HRr, y = est)) +
+  geom_point(size = 3) +
+  geom_errorbar(
+    aes(ymin = ci.lower,
+        ymax = ci.upper),
+    width = .1
+  ) +
+  ylim(c(-0.5, 0.5))+
+  labs(
+    x = "Heart rate reactivity",
+    y = "Indirect effect"
+    #title = "Conditional indirect effect of Condition on PP via SE"
+  ) +
+  theme_classic()
+
+ggpubr::ggarrange(plot_pos, plot_neg, ncol = 2, common.legend = TRUE, legend = "bottom",  labels = c("a)", "b)"), 
+                  font.label = list(size = 18, face = "bold"), 
+                   label.x = -0.01, label.y = 0.98) # position of tags in each panel (0–1))
+
+```
