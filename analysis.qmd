@@ -1,9 +1,14 @@
 ---
 title: "Analyses_change_ancova"
-format: html
-editor: visual
-warnings: false
-message: false
+format:
+  html:
+    toc: true
+    code-fold: true
+    output-file: index.html
+execute:
+  echo: true
+  warnings: false
+  message: false
 ---
 
 ## Parental self efficacy and parenting
@@ -31,10 +36,8 @@ library(showtext)
 library("parameters")
 library(boot)
 
-showtext_auto()
+#showtext_auto()
 ```
-
-
 
 ### load data
 
