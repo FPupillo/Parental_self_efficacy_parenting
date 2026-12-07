@@ -146,7 +146,7 @@ SEB_2_c ~ a1*Conditie_c +
         a2*HR_c +
         a3*XW +
         SEB_1+
-        PP_ob1
+        NP_ob1
 
 # outcomes
 NP_ob2 ~ bNP*SEB_2_c +
@@ -177,7 +177,7 @@ tot_NP := cNP + ind_NP
 '
 
 fit_mod_med_neg <- sem(model_neg_mod, data = data_var,
-                      #estimator="MLR", 
+                      estimator="MLR", 
                                          estimator="ML", 
 
                       missing="fiml", fixed.x=F, 

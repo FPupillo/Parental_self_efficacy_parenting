@@ -501,7 +501,7 @@ Defined Parameters:
 <span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="st">        a2*HR_c +</span></span>
 <span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="st">        a3*XW +</span></span>
 <span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="st">        SEB_1+</span></span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="st">        PP_ob1</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="st">        NP_ob1</span></span>
 <span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="st"># outcomes</span></span>
 <span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="st">NP_ob2 ~ bNP*SEB_2_c +</span></span>
@@ -532,7 +532,7 @@ Defined Parameters:
 <span id="cb17-36"><a href="#cb17-36" aria-hidden="true" tabindex="-1"></a><span class="st">'</span></span>
 <span id="cb17-37"><a href="#cb17-37" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-38"><a href="#cb17-38" aria-hidden="true" tabindex="-1"></a>fit_mod_med_neg <span class="ot">&lt;-</span> <span class="fu">sem</span>(model_neg_mod, <span class="at">data =</span> data_var,</span>
-<span id="cb17-39"><a href="#cb17-39" aria-hidden="true" tabindex="-1"></a>                      <span class="co">#estimator="MLR", </span></span>
+<span id="cb17-39"><a href="#cb17-39" aria-hidden="true" tabindex="-1"></a>                      <span class="at">estimator=</span><span class="st">"MLR"</span>, </span>
 <span id="cb17-40"><a href="#cb17-40" aria-hidden="true" tabindex="-1"></a>                                         <span class="at">estimator=</span><span class="st">"ML"</span>, </span>
 <span id="cb17-41"><a href="#cb17-41" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-42"><a href="#cb17-42" aria-hidden="true" tabindex="-1"></a>                      <span class="at">missing=</span><span class="st">"fiml"</span>, <span class="at">fixed.x=</span>F, </span>
@@ -549,57 +549,57 @@ Defined Parameters:
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>          <span class="at">ci =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>lavaan 0.7-2 ended normally after 67 iterations
+<pre><code>lavaan 0.7-2 ended normally after 50 iterations
 
   Estimator                                         ML
   Optimization method                           NLMINB
-  Number of model parameters                        41
+  Number of model parameters                        34
 
   Number of observations                           101
   Number of missing patterns                         7
 
 Model Test User Model:
                                                       
-  Test statistic                                 9.304
-  Degrees of freedom                                 3
-  P-value (Chi-square)                           0.026
+  Test statistic                                 6.211
+  Degrees of freedom                                 1
+  P-value (Chi-square)                           0.013
 
 Model Test Baseline Model:
 
-  Test statistic                               201.573
-  Degrees of freedom                                13
+  Test statistic                               199.992
+  Degrees of freedom                                11
   P-value                                        0.000
 
 User Model versus Baseline Model:
 
-  Comparative Fit Index (CFI)                    0.967
-  Tucker-Lewis Index (TLI)                       0.855
+  Comparative Fit Index (CFI)                    0.972
+  Tucker-Lewis Index (TLI)                       0.697
                                                       
-  Robust Comparative Fit Index (CFI)             0.953
-  Robust Tucker-Lewis Index (TLI)                0.798
+  Robust Comparative Fit Index (CFI)             0.961
+  Robust Tucker-Lewis Index (TLI)                0.575
 
 Loglikelihood and Information Criteria:
 
-  Loglikelihood user model (H0)               -488.083
-  Loglikelihood unrestricted model (H1)       -483.431
+  Loglikelihood user model (H0)               -448.490
+  Loglikelihood unrestricted model (H1)       -445.384
                                                       
-  Akaike (AIC)                                1058.166
-  Bayesian (BIC)                              1165.386
-  Sample-size adjusted Bayesian (SABIC)       1035.890
+  Akaike (AIC)                                 964.980
+  Bayesian (BIC)                              1053.894
+  Sample-size adjusted Bayesian (SABIC)        946.507
 
 Root Mean Square Error of Approximation:
 
-  RMSEA                                          0.144
-  90 Percent confidence interval - lower         0.045
-  90 Percent confidence interval - upper         0.254
-  P-value H_0: RMSEA &lt;= 0.050                    0.057
-  P-value H_0: RMSEA &gt;= 0.080                    0.879
+  RMSEA                                          0.227
+  90 Percent confidence interval - lower         0.084
+  90 Percent confidence interval - upper         0.412
+  P-value H_0: RMSEA &lt;= 0.050                    0.025
+  P-value H_0: RMSEA &gt;= 0.080                    0.954
                                                       
-  Robust RMSEA                                   0.156
-  90 Percent confidence interval - lower         0.041
-  90 Percent confidence interval - upper         0.281
-  P-value H_0: Robust RMSEA &lt;= 0.050             0.060
-  P-value H_0: Robust RMSEA &gt;= 0.080             0.887
+  Robust RMSEA                                   0.251
+  90 Percent confidence interval - lower         0.081
+  90 Percent confidence interval - upper         0.474
+  P-value H_0: Robust RMSEA &lt;= 0.050             0.031
+  P-value H_0: Robust RMSEA &gt;= 0.080             0.951
 
 Standardized Root Mean Square Residual:
 
@@ -609,11 +609,11 @@ Goodness of Fit Index:
 
   Goodness of Fit Index (GFI)                    0.985
   90 Percent confidence interval - lower         0.954
-  90 Percent confidence interval - upper         0.999
+  90 Percent confidence interval - upper         0.998
                                                       
   Robust GFI                                     0.982
-  90 Percent confidence interval - lower         0.944
-  90 Percent confidence interval - upper         0.999
+  90 Percent confidence interval - lower         0.940
+  90 Percent confidence interval - upper         0.998
 
 Parameter Estimates:
 
@@ -624,130 +624,114 @@ Parameter Estimates:
 Regressions:
                    Estimate  Std.Err  z-value  P(&gt;|z|) ci.lower ci.upper
   SEB_2_c ~                                                             
-    Condit_c  (a1)    0.395    0.050    7.896    0.000    0.300    0.495
-    HR_c      (a2)    0.143    0.030    4.783    0.000    0.083    0.200
-    XW        (a3)    0.343    0.051    6.783    0.000    0.255    0.454
-    SEB_1             0.713    0.059   11.978    0.000    0.591    0.829
-    PP_ob1            0.028    0.067    0.426    0.670   -0.107    0.155
+    Condit_c  (a1)    0.395    0.048    8.158    0.000    0.300    0.492
+    HR_c      (a2)    0.150    0.027    5.479    0.000    0.096    0.204
+    XW        (a3)    0.349    0.051    6.778    0.000    0.253    0.454
+    SEB_1             0.722    0.058   12.523    0.000    0.605    0.832
+    NP_ob1           -0.059    0.035   -1.664    0.096   -0.123    0.018
   NP_ob2 ~                                                              
-    SEB_2_c  (bNP)   -0.319    0.170   -1.875    0.061   -0.638    0.022
-    HR_c     (dNP)   -0.030    0.050   -0.598    0.550   -0.116    0.085
-    Condit_c (cNP)   -0.210    0.102   -2.061    0.039   -0.415   -0.010
-    NP_ob1            0.506    0.158    3.206    0.001    0.204    0.796
-    SEB_1             0.251    0.163    1.540    0.123   -0.071    0.570
+    SEB_2_c  (bNP)   -0.323    0.169   -1.911    0.056   -0.647    0.017
+    HR_c     (dNP)   -0.024    0.051   -0.474    0.636   -0.115    0.090
+    Condit_c (cNP)   -0.210    0.100   -2.098    0.036   -0.410   -0.014
+    NP_ob1            0.504    0.156    3.226    0.001    0.194    0.784
+    SEB_1             0.255    0.163    1.561    0.118   -0.078    0.559
    Std.lv  Std.all
                   
-    0.395    0.420
-    0.143    0.301
-    0.343    0.359
-    0.713    0.694
-    0.028    0.032
+    0.395    0.419
+    0.150    0.313
+    0.349    0.365
+    0.722    0.703
+   -0.059   -0.085
                   
-   -0.319   -0.277
-   -0.030   -0.055
-   -0.210   -0.194
-    0.506    0.628
-    0.251    0.212
+   -0.323   -0.278
+   -0.024   -0.043
+   -0.210   -0.191
+    0.504    0.621
+    0.255    0.213
 
 Covariances:
                    Estimate  Std.Err  z-value  P(&gt;|z|) ci.lower ci.upper
   Conditie_c ~~                                                         
-    HR_c             -0.012    0.053   -0.218    0.827   -0.120    0.088
-    XW               -0.003    0.026   -0.112    0.911   -0.053    0.050
-    SEB_1             0.007    0.023    0.319    0.749   -0.037    0.052
-    PP_ob1           -0.004    0.027   -0.159    0.874   -0.057    0.049
-    NP_ob1           -0.003    0.032   -0.079    0.937   -0.069    0.059
+    HR_c             -0.014    0.054   -0.257    0.797   -0.121    0.087
+    XW               -0.003    0.027   -0.099    0.921   -0.053    0.052
+    SEB_1             0.007    0.023    0.324    0.746   -0.038    0.051
+    NP_ob1           -0.002    0.034   -0.073    0.942   -0.071    0.061
   HR_c ~~                                                               
-    XW               -0.041    0.114   -0.360    0.719   -0.273    0.171
-    SEB_1            -0.043    0.056   -0.768    0.443   -0.154    0.068
-    PP_ob1           -0.242    0.068   -3.582    0.000   -0.382   -0.113
-    NP_ob1            0.197    0.123    1.599    0.110   -0.005    0.467
+    XW               -0.042    0.113   -0.370    0.711   -0.274    0.170
+    SEB_1            -0.048    0.054   -0.888    0.375   -0.158    0.057
+    NP_ob1            0.200    0.125    1.601    0.109    0.002    0.476
   XW ~~                                                                 
-    SEB_1            -0.033    0.027   -1.209    0.226   -0.090    0.019
-    PP_ob1           -0.039    0.036   -1.103    0.270   -0.114    0.030
-    NP_ob1            0.030    0.062    0.479    0.632   -0.071    0.167
+    SEB_1            -0.033    0.027   -1.196    0.232   -0.087    0.019
+    NP_ob1            0.032    0.064    0.499    0.618   -0.067    0.172
   SEB_1 ~~                                                              
-    PP_ob1            0.058    0.026    2.272    0.023    0.007    0.109
-    NP_ob1           -0.015    0.034   -0.431    0.666   -0.090    0.045
-  PP_ob1 ~~                                                             
-    NP_ob1           -0.221    0.074   -2.968    0.003   -0.380   -0.091
+    NP_ob1           -0.015    0.035   -0.434    0.665   -0.091    0.046
    Std.lv  Std.all
                   
-   -0.012   -0.023
-   -0.003   -0.012
+   -0.014   -0.028
+   -0.003   -0.011
     0.007    0.032
-   -0.004   -0.016
-   -0.003   -0.008
+   -0.002   -0.007
                   
-   -0.041   -0.084
-   -0.043   -0.095
-   -0.242   -0.463
-    0.197    0.295
+   -0.042   -0.086
+   -0.048   -0.107
+    0.200    0.301
                   
-   -0.033   -0.146
-   -0.039   -0.151
-    0.030    0.090
+   -0.033   -0.145
+    0.032    0.096
                   
-    0.058    0.241
-   -0.015   -0.048
-                  
-   -0.221   -0.622
+   -0.015   -0.049
 
 Intercepts:
                    Estimate  Std.Err  z-value  P(&gt;|z|) ci.lower ci.upper
-   .SEB_2_c          -3.143    0.403   -7.800    0.000   -3.927   -2.339
-   .NP_ob2           -0.297    0.689   -0.431    0.667   -1.684    0.999
-    Conditie_c        0.005    0.050    0.100    0.920   -0.094    0.104
-    HR_c             -0.023    0.106   -0.221    0.825   -0.227    0.193
-    XW               -0.015    0.053   -0.281    0.778   -0.121    0.085
-    SEB_1             4.200    0.046   91.836    0.000    4.112    4.289
-    PP_ob1            5.460    0.054  100.516    0.000    5.354    5.565
-    NP_ob1            1.751    0.068   25.926    0.000    1.630    1.895
+   .SEB_2_c          -2.926    0.254  -11.497    0.000   -3.421   -2.408
+   .NP_ob2           -0.309    0.684   -0.452    0.651   -1.637    1.002
+    Conditie_c        0.005    0.049    0.100    0.920   -0.094    0.104
+    HR_c             -0.004    0.107   -0.039    0.969   -0.202    0.216
+    XW               -0.015    0.054   -0.273    0.785   -0.122    0.087
+    SEB_1             4.200    0.045   92.653    0.000    4.110    4.287
+    NP_ob1            1.750    0.069   25.491    0.000    1.628    1.901
    Std.lv  Std.all
-   -3.143   -6.679
-   -0.297   -0.548
+   -2.926   -6.216
+   -0.309   -0.564
     0.005    0.010
-   -0.023   -0.024
+   -0.004   -0.004
    -0.015   -0.030
     4.200    9.164
-    5.460   10.354
-    1.751    2.602
+    1.750    2.593
 
 Variances:
                    Estimate  Std.Err  z-value  P(&gt;|z|) ci.lower ci.upper
-   .SEB_2_c           0.054    0.008    6.457    0.000    0.035    0.068
-   .NP_ob2            0.153    0.038    4.057    0.000    0.069    0.212
-    Conditie_c        0.250    0.004   70.331    0.000    0.237    0.250
-    HR_c              0.984    0.206    4.770    0.000    0.605    1.416
-    XW                0.243    0.050    4.877    0.000    0.152    0.347
-    SEB_1             0.210    0.030    7.060    0.000    0.153    0.270
-    PP_ob1            0.278    0.042    6.656    0.000    0.199    0.362
-    NP_ob1            0.453    0.164    2.764    0.006    0.179    0.810
+   .SEB_2_c           0.053    0.009    6.198    0.000    0.034    0.067
+   .NP_ob2            0.153    0.038    4.055    0.000    0.068    0.214
+    Conditie_c        0.250    0.003   71.532    0.000    0.237    0.250
+    HR_c              0.972    0.204    4.773    0.000    0.609    1.395
+    XW                0.243    0.051    4.803    0.000    0.153    0.348
+    SEB_1             0.210    0.030    7.056    0.000    0.156    0.271
+    NP_ob1            0.455    0.167    2.733    0.006    0.182    0.821
    Std.lv  Std.all
-    0.054    0.245
-    0.153    0.521
+    0.053    0.240
+    0.153    0.510
     0.250    1.000
-    0.984    1.000
+    0.972    1.000
     0.243    1.000
     0.210    1.000
-    0.278    1.000
-    0.453    1.000
+    0.455    1.000
 
 Defined Parameters:
                    Estimate  Std.Err  z-value  P(&gt;|z|) ci.lower ci.upper
-    ind_NP           -0.126    0.071   -1.760    0.078   -0.273    0.008
-    ind_NP_low       -0.017    0.027   -0.619    0.536   -0.079    0.027
-    ind_NP_mean      -0.126    0.071   -1.760    0.078   -0.273    0.008
-    ind_NP_high      -0.235    0.129   -1.817    0.069   -0.492    0.016
-    index_a_NP       -0.109    0.060   -1.816    0.069   -0.227    0.007
-    tot_NP           -0.336    0.087   -3.877    0.000   -0.506   -0.165
+    ind_NP           -0.128    0.070   -1.811    0.070   -0.272    0.007
+    ind_NP_low       -0.015    0.027   -0.562    0.574   -0.076    0.031
+    ind_NP_mean      -0.128    0.070   -1.811    0.070   -0.272    0.007
+    ind_NP_high      -0.240    0.129   -1.857    0.063   -0.496    0.013
+    index_a_NP       -0.113    0.061   -1.836    0.066   -0.235    0.006
+    tot_NP           -0.337    0.085   -3.943    0.000   -0.502   -0.162
    Std.lv  Std.all
-   -0.126   -0.116
-   -0.017   -0.017
-   -0.126   -0.116
-   -0.235   -0.215
-   -0.109   -0.099
-   -0.336   -0.310</code></pre>
+   -0.128   -0.116
+   -0.015   -0.015
+   -0.128   -0.116
+   -0.240   -0.218
+   -0.113   -0.101
+   -0.337   -0.308</code></pre>
 </div>
 <details class="code-fold">
 <summary>Code</summary>
